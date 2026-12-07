@@ -1,6 +1,6 @@
 const express = require('express');
 const cors = require('cors');
-const { analyzeBusinessIdea, saveAnalysis } = require('./improved-analyzer');
+const { analyzeInternshipOffer, saveAnalysis } = require('./improved-analyzer');
 
 const app = express();
 
@@ -16,7 +16,7 @@ app.post('/api/analyze', async (req, res) => {
     if (!idea || idea.trim().length < 10) {
         return res.status(400).json({ 
             success: false,
-            error: 'Please provide a business idea (at least 10 characters)',
+            error: 'Please provide a job/internship description (at least 10 characters)',
             type: 'VALIDATION_ERROR'
         });
     }
@@ -24,7 +24,7 @@ app.post('/api/analyze', async (req, res) => {
     try {
         console.log(`\nAnalyzing: "${idea.substring(0, 50)}..."`);
         
-        const analysis = await analyzeBusinessIdea(idea);
+        const analysis = await analyzeInternshipOffer(idea);
 
         // saves JSON file to disk
         saveAnalysis(idea, analysis);
@@ -56,7 +56,7 @@ app.get('/api/health', (req, res) => {
 const PORT = process.env.PORT || 3001;
 
 app.listen(PORT, () => {
-    console.log('   BUSINESS IDEA ANALYZER: BACKEND API     ');
+    console.log('   CHANAKYA: BACKEND API     ');
     console.log(`\nServer running on http://localhost:${PORT}`);
     console.log(`API: http://localhost:${PORT}/api/analyze\n`);
 });
